@@ -33,6 +33,7 @@ lib/config/*.local.json
 
 # 个人运营资产：账号配置、launchd、飞书素材、案例文档（只留本机）
 /config/
+/config
 /qa/
 /lark-im-resources/
 /.lark-slides/
@@ -99,6 +100,8 @@ output/
 # 内置胶囊显式 allowlist；其它本地/私有胶囊不上传
 capsules/*/
 capsules/*.capsule/
+# 私有胶囊可能是指向本机私有仓库的链接，链接不算目录，单独忽略
+capsules/*.capsule
 !capsules/life_sim.capsule/
 !capsules/life_sim.capsule/**
 !capsules/ecommerce_product_showcase.capsule/
