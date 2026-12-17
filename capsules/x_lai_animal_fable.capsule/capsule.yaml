@@ -6,8 +6,8 @@ version: 1
 status: active
 execution_mode: preset
 category: ai_low_poly_promo_fable
-primary_workflow: agnes_segmented_animal_fable
-summary: 用户输入一个宣传主题，自动规划“遇事失败→哭喊妈妈——→X实体化主角喊X来并救场→同一主角说广告语”的完整低模宣传故事；X、主角形象、解决动作和宣传对象必须直接一致。默认约15秒，以5-10秒为Agnes生成单元，本地完成拼接、字幕、证据卡和宣传信息。
+primary_workflow: bach_segmented_animal_fable
+summary: 用户输入一个宣传主题，自动规划“遇事失败→哭喊妈妈——→X实体化主角喊X来并救场→同一主角说广告语”的完整低模宣传故事；X、主角形象、解决动作和宣传对象必须直接一致。默认约15秒，以5-10秒为Bach生成单元，本地完成拼接、字幕、证据卡和宣传信息。
 capabilities:
 - theme_to_variants
 - promotional_storytelling
@@ -23,8 +23,7 @@ capabilities:
 - character_soft_lock
 - first_scene_prototype
 tags: &id001
-- agnes
-- free-tier
+- bach
 - animal-fable
 - low-poly
 - 5-10s
@@ -33,9 +32,9 @@ tags: &id001
 - promotion
 when_to_use: *id001
 when_not_to_use:
-- 需要严格角色参考图锁定或图生视频的项目
+- 需要严格角色参考图锁定的项目
 - 需要单次生成超过10秒连续镜头的项目
-- 需要免费渠道生产SLA或确定每日视频额度的项目
+- 不接受按秒计费视频渠道的项目
 read_order:
   routing:
   - index.md

@@ -6,10 +6,10 @@ Invoke registered tools through:
 python scripts/run_tool.py --tool ToolClass --params '{"key":"value"}'
 ```
 
-The tracked registry exposes official Volcengine image/video tools, optional
-official Agnes free-tier image/short-text-to-video tools, official MiniMax H3
-video and TTS, Doubao Speech (API Key + bidirectional WebSocket), RunningHub workflow
-examples, and local processing/QA tools. `scripts/run_tool.py` also merges the
+The tracked registry exposes official Volcengine image/video tools, official
+Bach video, official MiniMax H3 video and TTS, Doubao Speech (API Key +
+bidirectional WebSocket), RunningHub workflow examples, and local
+processing/QA tools. `scripts/run_tool.py` also merges the
 ignored local registry when it is present.
 
 Use `python scripts/provider_menu.py --json` to inspect the effective registry
@@ -43,18 +43,14 @@ Seedance at 720p, while an explicit H3/2K/high-resolution request selects
 runtime engine `minimax-h3`. That route never silently downgrades to the
 default lower-resolution engine.
 
-The Agnes tools require a user-owned `AGNES_API_KEY` and default to
-`agnes-image-2.1-flash` and `agnes-video-v2.0`. They download results locally
-and never return signed provider URLs. The public video surface is short
-text-to-video only, enforces an in-process submission interval for the observed
-free/default 1 RPM limit, and removes native provider audio by default. Agnes
-currently describes its core models as free indefinitely, but free access is
-rate-limited, has no published daily video-seconds quota, and has no production
-SLA. Registration and key creation start at the
-[Agnes API platform](https://platform.agnes-ai.com/); see the official
-[FAQ](https://wiki.agnes-ai.com/en/docs/faqs.md) and
-[limits](https://wiki.agnes-ai.com/en/docs/tokenplan.md). Always inspect actual
-dimensions and duration after download.
+`Bach10VideoGeneratorTool` calls the official Bach create/query endpoints and
+downloads the MP4 locally. It supports text, first frame, first/last frames, and
+multimodal image/video/audio references at `480p`, `1080p`, or `4k`. Local
+media goes through Bach's upload endpoint. A submit is billed on success and is
+never retried automatically; a failure after submission returns `task_id`, which
+`resume_task_id` continues without a second charge. Its runtime engine is
+`bach-1.0-pro`. See the [Bach API docs](https://bach.art/docs) and
+[pricing](https://bach.art/api/docs/pricing).
 
 For complete-video runs, pass `--delivery_promise` to `scripts/run_video.py`
 when the route has a specific promise such as real motion, source-led editing,

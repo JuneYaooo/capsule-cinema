@@ -138,16 +138,16 @@ fields:
   opening_audio_strategy:
     type: string
     required: false
-    default: agnes_native
-    enum: [agnes_native, approved_post_voice]
-    description: 默认先测试Agnes原生对白；后期配音仅使用用户已批准且确认授权的本地音轨或声音渠道，不能静默切换供应商。
+    default: bach_native
+    enum: [bach_native, approved_post_voice]
+    description: 默认先测试Bach原生对白；后期配音仅使用用户已批准且确认授权的本地音轨或声音渠道，不能静默切换供应商。
   target_duration_seconds:
     type: number
     required: false
     default: 15
     minimum: 5
     maximum: 300
-    description: 总成片时长；默认完整宣传剧情约15秒。5-10秒只是单个Agnes生成单元，5-10秒成片仅用于hook_test，完整story默认由两个或三个单元拼接。
+    description: 总成片时长；默认完整宣传剧情约15秒。5-10秒只是单个Bach生成单元，5-10秒成片仅用于hook_test，完整story默认由两个或三个单元拼接。
   episode_mode:
     type: string
     required: false
@@ -160,7 +160,7 @@ fields:
     default: 8
     minimum: 5
     maximum: 10
-    description: 规划短单元的目标时长；每个 Agnes 视频请求始终限制在5-10秒。
+    description: 规划短单元的目标时长；每个 Bach 视频请求始终限制在5-10秒。
   aspect_ratio:
     type: string
     required: false
@@ -171,22 +171,23 @@ fields:
     type: string
     required: false
     default: auto
-    enum: [auto, agnes_video, agnes_image_motion, hybrid]
-    description: auto在10秒内优先视频，长视频优先混合路线控制免费层调用量。
+    enum: [auto, bach_video, image_motion, hybrid]
+    description: auto在10秒内优先视频，长视频优先混合路线控制视频费用。
   scenes:
     type: array
     required: false
     description: 可选锁定分镜；每项应含id、duration(5-10)、media_mode(image|video)、visual_action、video_prompt和可选dialogue。
-  image_size:
+  video_resolution:
     type: string
     required: false
-    default: 1K
-    enum: [1K, 2K, 3K, 4K]
+    default: 1080p
+    enum: [480p, 1080p, 4k]
+    description: 正式视频单元的分辨率，直接决定每秒价格；首镜样片默认用480p。
   preserve_native_audio:
     type: boolean
     required: false
     default: false
-    description: 默认删除 Agnes 不可控原生音频；当opening_audio_strategy为agnes_native且要交付声纹钩子时，必须在用户明确要求并经转写、审听后设为true。
+    description: 默认让 Bach 生成无声视频；当opening_audio_strategy为bach_native且要交付声纹钩子时，必须在用户明确要求并经转写、审听后设为true。
   external_audio_path:
     type: string
     required: false
@@ -206,9 +207,9 @@ fields:
     type: boolean
     required: false
     default: false
-    description: 正式云端生成前，用户已确认 Agnes 工具链、限制和不自动回退。
-  free_tier_budget_ack:
+    description: 正式云端生成前，用户已确认 Bach 视频与 Seedream 图片工具链、限制和不自动回退。
+  budget_ack:
     type: boolean
     required: false
     default: false
-    description: 用户已看到预计图片/视频请求数、视频约1 RPM和未知每日免费秒数。
+    description: 用户已看到预计图片张数、视频段数、总秒数、分辨率和预计费用。

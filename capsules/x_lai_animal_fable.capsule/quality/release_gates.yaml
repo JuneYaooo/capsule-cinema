@@ -3,10 +3,10 @@ gates:
 - manifest_required
 - storyboard_required
 - variant_plan_required
-- agnes_route_confirmation
-- free_tier_budget_confirmation
+- bach_route_confirmation
+- budget_confirmation
 - first_scene_accepted_before_batch
-- agnes_text_only_contract
+- bach_text_to_video_default
 - no_automatic_cloud_fallback
 - scene_duration_and_frames
 - final_duration_range

@@ -16,7 +16,7 @@ lessons:
   checks:
   - 困境在1.5秒内可读，“妈妈——”持续1.8-3.2秒，停顿0.2-0.8秒，解决动作最迟8秒启动。
   - 弱势角色与喊X来的救场角色必须不同；救场角色完成动作后再说一句有来源的广告语。
-  - Agnes原声必须转写和审听确认三段台词顺序与字词；has_audio元数据不能代替内容审核。
+  - Bach原声必须转写和审听确认三段台词顺序与字词；has_audio元数据不能代替内容审核。
   - 只使用不可识别的合成角色声，不克隆真人儿童或模仿可识别人物。
 - id: one_topic_routes_to_distinct_mechanisms
   source: four_reference_video_distillations
@@ -33,7 +33,7 @@ lessons:
   abstract_pattern: dramatic payoff -> verified proof payload -> local deterministic card
   checks:
   - 卖点、数据、日期、价格、来源和CTA逐项映射到用户材料。
-  - Agnes偶然生成的文字、Logo和数字不作为宣传证据。
+  - 模型偶然生成的文字、Logo和数字不作为宣传证据。
 - id: deadpan_hold_and_conflict_burst_are_separate_pacing_presets
   source: two_additional_reference_distillations
   summary: 命题拆解型依赖故意尴尬的长停顿再变脸；热点冲突型依赖前3秒对立、贴脸、觉醒和快速动作。二者不能压成同一个快切模板。
@@ -83,11 +83,11 @@ lessons:
   checks:
   - 每镜只在动作、地点、叙事阶段或视点真实变化时切换。
   - 外形漂移安排在硬切边界，角色一致性只声明文本锚点软锁定。
-- id: prototype_before_free_tier_batch
+- id: prototype_before_paid_batch
   source: provider_capability_analysis
-  summary: 免费视频调用昂贵且有提交限速，应先验证最难首镜，再决定批量生成、简化动作或改为图片持镜。
+  summary: 视频按秒计费，应先验证最难首镜，再决定批量生成、简化动作或改为图片持镜。
   applies_to: [x_lai_animal_fable]
   abstract_pattern: disclose budget -> generate hard prototype -> inspect -> scale or downgrade
   checks:
-  - 生成前展示图片/视频调用数、约1 RPM和未知每日免费视频秒数。
+  - 生成前展示图片张数、视频段数、总秒数、分辨率和预计费用。
   - 首镜未被接受前不批量提交后续视频任务。

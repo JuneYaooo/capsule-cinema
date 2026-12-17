@@ -62,7 +62,7 @@ theme_variant_demo:
     episode_mode: full_story
     target_duration_seconds: 15
     timeline: 0.00-1.50s困境；1.50-2.20s失败；2.20-4.60s哭腔妈妈——；4.60-5.10s停顿；5.10-6.20s另一角色喊原创X来；6.20-9.50s解决；9.50-12.50s救场角色说广告语；结尾本地信息卡。
-    voice_rule: 弱势角色与救场角色必须不同；救场角色的X来和广告语保持同一声线；三段Agnes原声都需转写和审听后保留。
+    voice_rule: 弱势角色与救场角色必须不同；救场角色的X来和广告语保持同一声线；三段Bach原声都需转写和审听后保留。
   inferred_without_claims:
     subject_type: event
     promotion_goal: event_signup

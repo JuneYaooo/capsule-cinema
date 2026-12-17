@@ -40,7 +40,7 @@ Capsule Cinema is a short-video production system that runs inside coding agents
 
 Capsule Cinema is for creators and teams that publish recurring formats or product videos. Its starter recipes focus on Chinese short-video formats such as Douyin-style stories, product recommendations, and history explainers.
 
-This project is not a browser-based one-click generator, and it does not provide model compute. It runs in the user's agent and local workspace. Media generation uses APIs configured by the user. Public providers include Seedream, Seedance, Agnes image/short-video generation, MiniMax, Doubao Speech, and local FFmpeg.
+This project is not a browser-based one-click generator, and it does not provide model compute. It runs in the user's agent and local workspace. Media generation uses APIs configured by the user. Public providers include Seedream, Seedance, Bach, MiniMax, Doubao Speech, and local FFmpeg.
 
 ## Understand it in a minute
 
@@ -93,7 +93,7 @@ The agent checks the runtime and your configured providers, then tells you which
 | --- | --- | --- |
 | Nothing configured | A project-introduction video (step 3) | 0 |
 | Nothing configured, and you only want to see the direction | A storyboard with no media (step 4) | 0 |
-| One `AGNES_API_KEY` (has a free tier) | One representative scene and a few seconds of sample footage | 0 within free-tier rate limits |
+| One `BACH_API_KEY` | A few seconds of sample footage for one representative scene | $0.03 per second at 480p, about $0.15 for 5 seconds |
 | Image and video providers configured | A complete AI short video (step 4). Without Doubao or MiniMax voice, narration falls back to the local system voice | Billed by each provider |
 
 ### 3. Start with a repository showcase that needs no key
@@ -490,24 +490,31 @@ Video recipes declare capability requirements without binding themselves to one 
 
 | Capability | Public example |
 | --- | --- |
-| Image generation | Volcengine Ark Seedream and Agnes Image 2.1 Flash |
-| Video generation | Volcengine Ark Seedance at the default 720p, opt-in MiniMax H3 2K, and Agnes Video v2.0 short text-to-video |
+| Image generation | Volcengine Ark Seedream |
+| Video generation | Volcengine Ark Seedance at the default 720p, opt-in MiniMax H3 2K, and Bach 1.0 Pro (480p / 1080p / 4K) |
 | Speech synthesis | Doubao Speech and MiniMax |
 | Action transfer and lip sync | RunningHub |
 | Editing, subtitles, and QA | Local FFmpeg and quality checks |
 
-### Recommended first run: Agnes
+### Recommended first run: Bach
 
-If you only want to prove the image and short-video pipeline first, Agnes is a practical starting point. Register through the [Agnes API Platform](https://platform.agnes-ai.com/), create your own API key in the dashboard, and configure it as `AGNES_API_KEY`. Use it for a representative image and a few-second text-to-video motion sample to verify prompting, aspect ratio, download, and QA. It is not a complete image-to-video or long-video engine.
+To see a short AI sample first, start with [Bach](https://bach.art/). Sign in, create your own key on the API Keys page, set it as `BACH_API_KEY`, then tell your agent:
 
-<details>
-<summary>Free-tier quota and rate-limit details (as of 2026-07-27)</summary>
+```text
+Use Bach to make a 5-second 480p vertical sample: an orange cat walks forward through a rainy alley while the camera slowly pushes in.
+```
 
-The [official Agnes FAQ](https://wiki.agnes-ai.com/en/docs/faqs.md) says its core text, image, video, and multimodal models are free to use “indefinitely” and “without a time limit”; no free-tier end date is currently published. This does not mean unlimited requests or unlimited quota. The [current limits reference](https://wiki.agnes-ai.com/en/docs/tokenplan.md) lists effective free/default limits of roughly 20 RPM for 1K images, 10 RPM for 2K, 1 RPM for 3K/4K, and 1 RPM for video. Agnes does not publicly specify the free user's daily video-seconds quota; the documented 500 seconds per day applies only to paid Token Plan users. The free tier has no production SLA, and quotas, rate limits, model rules, and output specifications may change.
+Bach supports text-to-video, first frame, first and last frames, and image, video, or audio references. Local media uploads straight to Bach, so you do not need separate object storage. It generates video only; images still use Seedream.
 
-</details>
+| Resolution | Price | 5 seconds |
+| --- | --- | --- |
+| 480p | $0.03 / second | $0.15 |
+| 1080p | $0.12 / second | $0.60 |
+| 4K | $0.24 / second | $1.20 |
 
-The repository never embeds or shares an Agnes API key. Returned dimensions may differ from the request. The public Agnes video tool declares only the verified short text-to-video route and removes provider-native audio by default.
+Prices checked on 2026-12-17; see [Bach pricing](https://bach.art/api/docs/pricing) for current rates. Reference video seconds are billed too, while reference images and audio are free. The full interface is in the [Bach API docs](https://bach.art/docs).
+
+To use Bach for the motion shots in a complete video, pass `--video_engine bach-1.0-pro` to `run_video.py`; it is billed at 1080p by default. The repository does not include an API key.
 
 Complete-video runs remain on `seedance2.0` at 720p by default. An explicit “MiniMax H3,” “Hailuo-03,” “2K,” or high-resolution request selects `minimax-h3`; callers may also pass `--video_engine minimax-h3` to `run_video.py`. MiniMax H3 V2 currently accepts only 2K, so the runtime does not invent a low-resolution H3 option or silently downgrade a failed high-resolution run to 720p.
 

@@ -5,11 +5,10 @@
 | Runtime name | Tool | Public provider | Purpose |
 | --- | --- | --- | --- |
 | `volcengine-seedream` | `VolcengineImageGeneratorTool` | official Volcengine Ark | Seedream 5.0 Pro text/single/multi-reference image generation |
-| `agnes-image-2.1-flash` | `AgnesImageGeneratorTool` | official Agnes API | optional free-tier text-to-image; user-owned key required |
 | seedance2.0 | `Seedance20VideoGeneratorTool` | official Volcengine Ark | Seedance 2.0 text, first/last-frame, and multimodal video generation |
 | `seedance2.5` (explicit only) | `Seedance25VideoGeneratorTool` | official Volcengine Ark | 4-30 s, multi-shot, up to 30 image / 10 video / 10 audio references; used only when a caller names it, never as an automatic fallback |
 | `minimax-h3` | `MiniMaxH3VideoGeneratorTool` | official MiniMax | H3/Hailuo-03 text, first/last-frame, and multimodal 2K video generation |
-| direct tool only | `AgnesVideoGeneratorTool` | official Agnes API | optional free-tier short text-to-video; not a full `run_video.py` image-to-video engine |
+| `bach-1.0-pro` | `Bach10VideoGeneratorTool` | official Bach | Bach 1.0 text, first/last-frame, and multimodal video generation at 480p, 1080p, or 4K |
 
 The built-in official model defaults are `doubao-seedream-5-0-pro-260628` and
 `doubao-seedance-2-0-260128`. `ARK_SEEDREAM_MODEL` and
@@ -31,12 +30,14 @@ requests are rejected instead of being silently rewritten. H3 supports 4-15
 seconds, up to 9 reference images, 3 videos, and 3 audio clips. Reference audio
 requires at least one reference image or video.
 
-The Agnes adapters default to `agnes-image-2.1-flash` and
-`agnes-video-v2.0`. The verified public surface is text-to-image and short
-text-to-video only. The provider may normalize dimensions, and its video output
-may contain native audio; the tool removes that audio by default unless
-`preserve_native_audio=true` is explicitly requested. Free-tier quotas and
-rate limits remain provider-controlled.
+`bach-1.0-pro` runs 5-16 seconds for text and frame modes and 4-30 seconds for
+multimodal references. It accepts up to 9 images (16 when the output is longer
+than 16 seconds), 3 videos, and 3 audio clips. Prompts cite references as
+`@Image1`, `@Video1`, and `@Audio1`, not 图片1 or 视频1. First/last-frame output
+follows the input image ratio. `BACH_VIDEO_MODEL` or the `model` parameter
+selects `Bach-1.0-Pro-Ads` (advertising and e-commerce) or
+`Bach-1.0-Pro-Film` (film and narrative) instead of the general model. Audio is
+off unless `generate_audio=true`.
 
 ## TTS
 

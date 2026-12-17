@@ -754,10 +754,11 @@ SELECT_VIDEO_ENGINE_PROMPT = """
 
    - `seedance2.0`：公开默认，官方火山引擎 Ark 路线，默认 720p
    - `minimax-h3`：MiniMax H3 / Hailuo-03 官方 V2，只支持 2K；仅在用户明确要求 H3、2K 或高分辨率时选择
+   - `bach-1.0-pro`：Bach 1.0 Pro 官方路线，480p/1080p/4K；仅在用户明确要求 Bach 时选择
    - 本地覆盖层引擎：仅当有效注册表明确声明且凭证可用
 
 2. **【最高优先级】检查用户是否明确指定了引擎**：
-   - 公开名包括 `seedance2.0` 和 `minimax-h3`
+   - 公开名包括 `seedance2.0`、`minimax-h3` 和 `bach-1.0-pro`
    - 本地覆盖层中的已注册引擎也可按用户要求选择
    - 如果用户指定未注册引擎，不要自动改写；选择默认 `seedance2.0`，并在 reason 中说明
 
@@ -776,7 +777,7 @@ SELECT_VIDEO_ENGINE_PROMPT = """
 
 请以JSON格式输出：
 {{
-  "video_engine": "seedance2.0、minimax-h3 或有效本地覆盖层引擎",
+  "video_engine": "seedance2.0、minimax-h3、bach-1.0-pro 或有效本地覆盖层引擎",
   "user_specified": true/false,
   "reason": "详细的选择理由。如果用户明确指定了引擎，必须在reason中说明是否直接使用或做了替代",
   "compatibility_check": {{

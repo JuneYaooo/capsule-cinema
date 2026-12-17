@@ -41,7 +41,7 @@ Capsule Cinema 是安装到 Coding Agent 中的短视频生产系统。它把栏
 
 Capsule Cinema 面向持续运营账号、制作栏目或商品视频的创作者和团队。它更适合中文短视频生产场景，仓库内置抖音感剧情、商品种草、国风讲解等起步配方。
 
-它不是网页式一键生成器，也不提供模型算力。项目运行在用户自己的 Agent 和本地工作区中，媒体生成使用用户配置的 API。当前公开渠道包括 Seedream、Seedance、Agnes 图片/短视频、MiniMax、豆包语音和本地 FFmpeg。
+它不是网页式一键生成器，也不提供模型算力。项目运行在用户自己的 Agent 和本地工作区中，媒体生成使用用户配置的 API。当前公开渠道包括 Seedream、Seedance、Bach、MiniMax、豆包语音和本地 FFmpeg。
 
 ## 一分钟看懂
 
@@ -88,7 +88,7 @@ Agent 会检查运行环境和已配置的渠道，然后告诉你当前能走�
 | --- | --- | --- |
 | 什么都没配 | 项目介绍视频（下面第 3 步） | 0 |
 | 什么都没配，只想先看方向 | 只出分镜，不生成媒体（第 4 步） | 0 |
-| 一个 `AGNES_API_KEY`（有免费层） | 一张代表镜头和几秒样片 | 免费层限速内为 0 |
+| 一个 `BACH_API_KEY` | 一段几秒的代表镜头样片 | 480p 每秒 $0.03，5 秒约 $0.15 |
 | 图片和视频渠道都已配置 | 完整 AI 短视频（第 4 步）。没配豆包或 MiniMax 配音时，用本机语音兜底 | 按各渠道计费 |
 
 ### 3. 先跑一条不需要 Key 的项目展示
@@ -537,25 +537,32 @@ Capsule Cinema 把「能播放」和「能交付」分开处理。完成媒体�
 
 | 能力 | 当前公开示例 |
 | --- | --- |
-| 图片生成 | 火山方舟 Seedream、Agnes Image 2.1 Flash |
-| 视频生成 | 默认火山方舟 Seedance 720p、显式高分辨率 MiniMax H3 2K、Agnes Video v2.0 文生短视频 |
+| 图片生成 | 火山方舟 Seedream |
+| 视频生成 | 默认火山方舟 Seedance 720p、显式高分辨率 MiniMax H3 2K、Bach 1.0 Pro（480p / 1080p / 4K） |
 | RunningHub H3 视频 | 首尾帧 `2084086089706459137`、多图参考 `2084192196529582081`、文生视频 `2084109189609246721` |
 | 语音合成 | 豆包语音、MiniMax |
 | 动作迁移和口型 | RunningHub |
 | 剪辑、字幕和 QA | 本地 FFmpeg 和质量检查工具 |
 
-### 第一次试跑：推荐 Agnes
+### 第一次试跑：推荐 Bach
 
-如果只是想先跑通 AI 图片和短视频链路，可以从 Agnes 开始：到 [Agnes API 平台](https://platform.agnes-ai.com/) 注册并在控制台生成自己的 API Key，再把它配置为 `AGNES_API_KEY`。它适合先做一张代表镜头和一段几秒级文生动作样片，确认提示词、画幅、下载和质检流程都能工作；它不是完整的图生视频或长视频引擎。
+想先看一段 AI 样片，可以从 [Bach](https://bach.art/) 开始：登录后在 API Keys 页面创建自己的 Key，配置为 `BACH_API_KEY`，然后对 Agent 说：
 
-<details>
-<summary>免费额度与限速详情（截至 2026-07-27）</summary>
+```text
+用 Bach 生成一段 5 秒、480p 的竖屏样片：雨后弄堂里一只橘猫向前走，镜头缓慢推进。
+```
 
-[Agnes 官方 FAQ](https://wiki.agnes-ai.com/en/docs/faqs.md) 表示核心文本、图片、视频和多模态模型可“无限期免费使用”，没有公布免费层结束日期。这不等于无限调用或无限额度：[当前限额说明](https://wiki.agnes-ai.com/en/docs/tokenplan.md) 中，免费默认档图片有效限速约为 1K 20 RPM、2K 10 RPM、3K/4K 1 RPM，视频约为 1 RPM。官方没有公开免费用户每天具体可生成多少秒视频；文档中的 500 秒/天属于付费 Token Plan。免费档没有生产 SLA，额度、限流、模型规则和输出规格仍可能调整。
+Bach 支持文生视频、首帧、首尾帧，以及图片、视频、音频参考。本地素材会直接上传到 Bach，不用另配对象存储。它只生成视频，图片仍用 Seedream。
 
-</details>
+| 分辨率 | 价格 | 5 秒 |
+| --- | --- | --- |
+| 480p | $0.03 / 秒 | $0.15 |
+| 1080p | $0.12 / 秒 | $0.60 |
+| 4K | $0.24 / 秒 | $1.20 |
 
-仓库不内置或共享 Agnes API Key。服务可能调整实际输出尺寸；Agnes 视频工具只声明已经验证过的短文生视频能力，并默认移除供应商原生音轨。
+价格查于 2026-12-17，以 [Bach 价格页](https://bach.art/api/docs/pricing) 为准。用参考视频时，参考视频的时长也计费；参考图片和音频不收费。接口说明见 [Bach API 文档](https://bach.art/docs)。
+
+做完整视频时想让动态镜头走 Bach，给 `run_video.py` 传 `--video_engine bach-1.0-pro`，默认按 1080p 计费。仓库不内置 API Key。
 
 完整视频默认仍走 `seedance2.0` 的 720p。明确要求“MiniMax H3”“Hailuo-03”“2K”或“高分辨率”时，运行时改用 `minimax-h3`；也可以在 `run_video.py` 中显式传 `--video_engine minimax-h3`。MiniMax H3 V2 当前只接受 2K，没有低分辨率 H3 参数，因此高分辨率任务失败时不会静默降级到 720p。
 

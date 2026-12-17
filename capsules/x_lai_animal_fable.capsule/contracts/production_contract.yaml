@@ -68,14 +68,14 @@ modality_contracts:
     ad_line_after_visible_solution_required: true
     responder_voice_continuity_from_xlai_to_ad_line_required: true
     real_child_voice_clone_or_identifiable_imitation_forbidden: true
-    agnes_native_dialogue_requires_transcript_review: true
+    bach_native_dialogue_requires_transcript_review: true
     bgm_required: false
     visual_prototype_may_be_silent: true
     publish_ready_requires_audio_complete_or_explicit_silent_intent: true
 route_contract:
   cloud_generation:
-    image: AgnesImageGeneratorTool
-    video: AgnesVideoGeneratorTool
+    image: VolcengineImageGeneratorTool
+    video: Bach10VideoGeneratorTool
     alternatives: explicit_user_approval_only
   local_processing:
     - image_hold_motion
@@ -86,7 +86,7 @@ route_contract:
     - qa
   generation_confirmation_required: true
   first_scene_acceptance_required_before_batch: true
-  free_tier_budget_notice_required: true
+  cost_estimate_required: true
 variant_contract:
   minimum_input_fields: [topic]
   candidates_default: 3

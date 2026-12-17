@@ -68,7 +68,7 @@ bash install_as_skill.sh --target openclaw --yes
 | 让内部规划运行时生成分镜 | `CREW_API_KEY`、`CREW_BASE_URL`、`CREW_MODEL_NAME` |
 | 官方火山方舟图片与 Seedance 视频 | `ARK_API_KEY`；可选 `ARK_BASE_URL`、`ARK_SEEDREAM_MODEL`、`ARK_SEEDANCE_MODEL`、`ARK_SEEDANCE25_MODEL` |
 | 本地参考视频上传（方舟 `video_url` 不收 base64） | `CAPSULE_MEDIA_UPLOADER=tos`、`TOS_ACCESS_KEY`、`TOS_SECRET_KEY`、`TOS_BUCKET`；可选 `TOS_REGION`、`TOS_ENDPOINT` |
-| Agnes 官方免费层图片与文生短视频 | `AGNES_API_KEY`；可选 `AGNES_BASE_URL`、`AGNES_IMAGE_MODEL`、`AGNES_VIDEO_MODEL` |
+| Bach 官方视频 | `BACH_API_KEY`；可选 `BACH_BASE_URL`、`BACH_VIDEO_MODEL`、`BACH_TIMEOUT_SECONDS` |
 | MiniMax H3 2K 视频 | `MINIMAX_API_KEY`；可选 `MINIMAX_VIDEO_BASE_URL`、`MINIMAX_VIDEO_MODEL`、`MINIMAX_VIDEO_TIMEOUT_SECONDS` |
 | MiniMax 配音 | `MINIMAX_API_KEY`；部分账号需要 `MINIMAX_GROUP_ID` |
 | 豆包配音 | `DOUBAO_TTS_API_KEY`；模型、资源与音色变量为可选项 |
@@ -77,7 +77,7 @@ bash install_as_skill.sh --target openclaw --yes
 
 只做配方浏览、校验、打包、安装不需要生成渠道密钥。只做分镜仍需要可用的规划模型，除非当前 Agent 明确改为在会话内产出并校验 storyboard。
 
-Agnes 必须使用安装者自己的 Key，不能由安装脚本、仓库或部署模板提供共享 Key。第一次试跑可以到 [Agnes API 平台](https://platform.agnes-ai.com/) 注册并在控制台生成 Key；[官方 FAQ](https://wiki.agnes-ai.com/en/docs/faqs.md) 当前表示核心模型可无限期免费使用，没有公布结束日期。免费不等于无限额度：[官方限额](https://wiki.agnes-ai.com/en/docs/tokenplan.md) 当前给免费默认档视频约 1 RPM，图片按分辨率约为 20/10/1 RPM；免费用户每日视频秒数没有公开，500 秒/天属于付费 Token Plan。免费档没有生产 SLA。它适合低频图片和几秒级文生视频试做，不应被安装器静默设为完整视频工作流的默认渠道。
+Bach 必须使用安装者自己的 Key，不能由安装脚本、仓库或部署模板提供共享 Key。登录 [Bach](https://bach.art/) 后在 API Keys 页面创建，Key 以 `sk-bach-` 开头，完整内容只显示一次。它按秒计费：480p $0.03、1080p $0.12、4K $0.24，参考视频的时长也计费，最新价格见 [价格页](https://bach.art/api/docs/pricing)。第一次试跑建议用 480p、5 秒。它只生成视频，图片仍需 `ARK_API_KEY`；安装器不应把它静默设为完整视频工作流的默认渠道。接口说明见 [Bach API 文档](https://bach.art/docs)。
 
 MiniMax H3 使用官方 V2 接口，当前只支持 2K。默认完整视频仍用 Seedance 720p；只有明确要求 H3、Hailuo-03、2K、高分辨率，或显式传 `--video_engine minimax-h3` 时才选择 H3。H3 结果链接有时效，适配器会立即下载到本地；高分辨率路线失败时不会静默降级到 720p。
 

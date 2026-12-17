@@ -19,36 +19,36 @@ rules:
   severity: blocker
   category: planning
   rule: A theme-driven variant plan is required before generation; auto mode produces distinct mechanism candidates and records the selected candidate.
-- id: agnes_route_confirmation
+- id: bach_route_confirmation
   type: workflow_gate
   severity: blocker
   category: preflight
-  rule: Before cloud generation, the user must confirm the Agnes image/video chain, audio policy, text-only soft consistency, and no automatic provider substitution.
-- id: free_tier_budget_confirmation
+  rule: Before cloud generation, the user must confirm the Bach video and Seedream image chain, audio policy, text-only soft consistency, and no automatic provider substitution.
+- id: budget_confirmation
   type: workflow_gate
   severity: blocker
   category: preflight
-  rule: Before cloud generation, disclose expected image and video request counts, estimate video submissions at about one per minute, and state that the daily free video-seconds quota is unspecified.
+  rule: Before cloud generation, disclose the expected image count, video unit count, total video seconds, resolution, and estimated cost at the current Bach price.
 - id: first_scene_accepted_before_batch
   type: workflow_gate
   severity: blocker
   category: generation
   rule: Generate and inspect one representative hard scene; do not batch-generate remaining scenes until that prototype is accepted.
-- id: agnes_text_only_contract
+- id: bach_text_to_video_default
   type: route_gate
   severity: blocker
   category: provider
-  rule: Agnes image is text-to-image and Agnes video is text-to-video; no image-to-video or first/last-frame capability may be claimed.
+  rule: Motion units use Bach text-to-video by default. First-frame or reference-image input needs explicit user approval and an accepted prototype, and is still not a strict character lock.
 - id: no_automatic_cloud_fallback
   type: route_gate
   severity: blocker
   category: provider
-  rule: Agnes failures may retry in-channel or downgrade to local image hold; any other cloud provider requires explicit user approval.
+  rule: Bach failures may retry in-channel after the failure reason is read or downgrade to local image hold; any other cloud provider requires explicit user approval.
 - id: scene_duration_and_frames
   type: storyboard_gate
   severity: blocker
   category: duration
-  rule: Every generation target is 5-10 seconds; Agnes video uses 24 fps and 121-241 frames, follows the 8n+1 rule, and may exceed the whole-second target by exactly one frame.
+  rule: Every generation target is 5-10 seconds; the actual duration and frame rate of each Bach result are read with ffprobe before assembly.
 - id: final_duration_range
   type: video_quality
   severity: blocker
@@ -110,7 +110,7 @@ rules:
   type: prompt_gate
   severity: blocker
   category: prompt
-  rule: Agnes prompts must forbid captions, Chinese text, logos, and watermarks; readable titles and subtitles are added locally.
+  rule: Image and video prompts must forbid captions, Chinese text, logos, and watermarks; readable titles and subtitles are added locally.
 - id: deterministic_promotional_text
   type: artifact_gate
   severity: blocker
@@ -140,7 +140,7 @@ rules:
   type: audio_gate
   severity: high
   category: audio
-  rule: Remove Agnes native audio by default; preserve it only after explicit review and acceptance.
+  rule: Generate Bach video without audio by default; keep native audio only after explicit review and acceptance.
 - id: opening_mama_signature
   type: audio_gate
   severity: blocker
@@ -185,7 +185,7 @@ rules:
   type: audio_gate
   severity: blocker
   category: audio
-  rule: Agnes native audio may be preserved only after transcript and listening review confirms intelligible 妈妈, the correct original X来 call, and any spoken advertising line in order, with no misleading extra dialogue; has_audio metadata alone is insufficient.
+  rule: Bach native audio may be preserved only after transcript and listening review confirms intelligible 妈妈, the correct original X来 call, and any spoken advertising line in order, with no misleading extra dialogue; has_audio metadata alone is insufficient.
 - id: no_real_child_voice_imitation
   type: rights_and_safety_gate
   severity: blocker

@@ -106,13 +106,48 @@ engines:
     strengths: [官方 V2 任务接口, 2K直出, 多模态参考, 首尾帧]
     weaknesses: [只支持2K不适合低成本预览, 文生视频必须指定具体画幅, 结果下载链接有时效]
     cost_tier: high
+  # https://bach.art/docs (v1.2), checked 2026-12-17.
+  bach-1.0-pro:
+    name: Bach 1.0 Pro (bach.art official)
+    provider: bach_official
+    default_model: Bach-1.0-Pro
+    model_env: [BACH_VIDEO_MODEL]
+    aliases: [bach, bach-1.0, bach_1_0_pro]
+    prompt_language: zh
+    status: approved
+    capabilities:
+      # Text and frame modes; multimodal references accept 4-30 s.
+      duration_range: [5, 16]
+      default_duration: 5
+      aspect_ratios: ["4:3", "3:4", "16:9", "9:16", "21:9", "1:1", "auto"]
+      resolutions: [480p, 1080p, 4k]
+      max_reference_images: 9
+      max_reference_videos: 3
+      max_reference_audios: 3
+      reference_video_seconds: [2, 16]
+      max_reference_video_total_seconds: 16
+      reference_audio_seconds: [2, 16]
+      max_reference_audio_total_seconds: 16
+      audio_only_reference: false
+      default_max_wait_seconds: 1800
+    features:
+      text_to_video: true
+      image_to_video: true
+      first_last_frame: true
+      multimodal_reference: true
+      native_audio: true
+      return_last_frame: false
+    best_for: [480p 低价样片, 首尾帧, 多模态参考, 参考视频动作]
+    strengths: [480p/1080p/4K 三档按秒计费, 本地素材官方直传, 任务可续查]
+    weaknesses: [只有视频没有图片接口, 参考视频时长也计费, 首尾帧模式画幅跟随输入图]
+    cost_tier: high
 selection_rules:
   default: seedance2.0
   high_resolution_explicit: minimax-h3
   # Engines that capsules may pick automatically. seedance2.5 is explicit-only:
   # callers (e.g. rea-video) must name it; it never appears as a silent fallback.
-  supported: [seedance2.0, minimax-h3]
+  supported: [seedance2.0, minimax-h3, bach-1.0-pro]
   explicit_only: [seedance2.5]
 compatibility:
-  pure_image_to_video: [seedance2.0, minimax-h3]
-  pure_text_to_video: [seedance2.0, minimax-h3]
+  pure_image_to_video: [seedance2.0, minimax-h3, bach-1.0-pro]
+  pure_text_to_video: [seedance2.0, minimax-h3, bach-1.0-pro]

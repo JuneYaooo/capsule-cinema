@@ -53,34 +53,27 @@ reference. Text-to-video requires a concrete ratio, while first/last-frame
 image-to-video is always adaptive. Configure `MINIMAX_API_KEY` locally; do not
 paste the key into the command.
 
-## Official Agnes free-tier image
+## Official Bach video
 
 ```bash
 python "$VIDEO_WRAPPER_ROOT/run_tool.py" \
-  --tool AgnesImageGeneratorTool \
-  --params '{"prompt":"雨后的上海弄堂，电影感自然光，无文字","aspect_ratio":"9:16","size":"1K","output_path":"output/manual/work/images/agnes-scene.png"}'
+  --tool Bach10VideoGeneratorTool \
+  --params '{"prompt":"雨后弄堂里一只橘猫自然向前走，镜头缓慢推进，无文字","generation_type":"text_to_video","aspect_ratio":"9:16","resolution":"480p","duration":5,"output_path":"output/manual/work/videos/bach-scene.mp4"}'
 ```
 
-## Official Agnes free-tier short text-to-video
+Use `generation_type=image_to_video` with `image_path`, `first_last_frame` with
+`start_image_path` and `end_image_path`, or `multimodal` with `image_paths`,
+`video_paths`, and `audio_paths` cited in the prompt as `@Image1`, `@Video1`,
+and `@Audio1`. Audio cannot be the only reference. Local files are uploaded
+automatically.
 
-```bash
-python "$VIDEO_WRAPPER_ROOT/run_tool.py" \
-  --tool AgnesVideoGeneratorTool \
-  --params '{"prompt":"雨后弄堂里一只橘猫自然向前走，镜头缓慢推进，无文字","generation_type":"text_to_video","aspect_ratio":"9:16","num_frames":41,"frame_rate":24,"preserve_native_audio":false,"output_path":"output/manual/work/videos/agnes-scene.mp4"}'
-```
-
-Use a user-owned `AGNES_API_KEY`; never share one through the repository. The
-[Agnes API platform](https://platform.agnes-ai.com/) provides registration and
-dashboard key creation. The provider FAQ currently says core models are free
-indefinitely, with no published end date, but free/default access is
-rate-limited: effective image limits are about 20 RPM at 1K, 10 RPM at 2K, and
-1 RPM at 3K/4K; video is about 1 RPM. The provider does not publicly specify a
-free daily video-seconds quota, and free access has no production SLA. See the
-[FAQ](https://wiki.agnes-ai.com/en/docs/faqs.md) and
-[limits](https://wiki.agnes-ai.com/en/docs/tokenplan.md). Returned image/video
-dimensions may differ from requested dimensions, so run image inspection and
-`ffprobe`. The public Agnes video adapter does not claim image-to-video or
-long-duration generation.
+This call is billed: 5 seconds cost about $0.15 at 480p, $0.60 at 1080p, and
+$1.20 at 4K, plus the seconds of any reference video. If a run stops while
+waiting, pass the returned `task_id` as `resume_task_id` to fetch that result
+instead of paying for a new one. Create a key on the API Keys page of
+[Bach](https://bach.art/) and set `BACH_API_KEY` locally; see the
+[API docs](https://bach.art/docs) and
+[pricing](https://bach.art/api/docs/pricing).
 
 ## Official MiniMax TTS
 

@@ -70,7 +70,7 @@ TEXT: dict[str, dict[str, Any]] = {
         "h_next": "【建议的下一步】",
         "next_fix": "先补齐上面「运行环境」里打 ✗ 的项目，再重新运行本脚本。",
         "next_go": "把「{}」下面那段话发给 Agent，先跑通一条。",
-        "next_agnes": "想试 AI 画面：AGNES_API_KEY 有免费层，适合第一次试一张图和几秒样片。",
+        "next_bach": "想试 AI 画面：配一个 BACH_API_KEY 就能出几秒样片，480p 每秒 $0.03，5 秒约 $0.15。",
         "next_keys": "密钥写进根目录 .env（参考 lib/.env.example）或系统环境变量，不要粘贴到对话里。",
         "need_runtime": "运行环境",
         "need_ffmpeg": "FFmpeg",
@@ -128,7 +128,7 @@ TEXT: dict[str, dict[str, Any]] = {
         "h_next": "[Suggested next step]",
         "next_fix": "Fix the items marked ✗ under Runtime, then run this check again.",
         "next_go": "Send the prompt under \"{}\" to your agent and finish one video first.",
-        "next_agnes": "To try AI footage: AGNES_API_KEY has a free tier, enough for a first image and a few seconds of sample video.",
+        "next_bach": "To try AI footage: one BACH_API_KEY makes a few seconds of sample video; 480p costs $0.03/s, about $0.15 for 5 seconds.",
         "next_keys": "Put credentials in a root .env (see lib/.env.example) or system environment variables. Never paste them into chat.",
         "need_runtime": "runtime",
         "need_ffmpeg": "FFmpeg",
@@ -347,7 +347,7 @@ def render_text(report: dict[str, Any], lang: str) -> str:
     lines.append("  " + (text["next_go"].format(first_ready["title"]) if first_ready else text["next_fix"]))
     channels = report["channels"]
     if not channels["image"]["ready"] and not channels["video"]["ready"]:
-        lines.append("  " + text["next_agnes"])
+        lines.append("  " + text["next_bach"])
     lines.append("  " + text["next_keys"])
     return "\n".join(lines)
 
