@@ -39,6 +39,7 @@ _EXPORTS = {
     "SubtitleStyleParser": "custom_tools.video_processing",
     "TrimVideoTool": "custom_tools.video_processing",
     "UniversalTTSTool": "custom_tools.audio_generation",
+    "ElevenLabsVoiceCloneTool": "custom_tools.audio_generation",
     "UniversalTTSBatchTool": "custom_tools.audio_generation",
     "UniversalVideoGenerationTool": "custom_tools.video_generation",
     "VideoFrameExtractor": "custom_tools.video_processing",

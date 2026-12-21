@@ -34,6 +34,7 @@
     {"key":"MINIMAX_VIDEO_BASE_URL","category":"minimax_official","openclaw":true,"secret":false,"description":"Optional MiniMax video V2 API base URL; defaults to https://api.minimaxi.com."},
     {"key":"MINIMAX_VIDEO_MODEL","category":"minimax_official","openclaw":true,"secret":false,"description":"Optional MiniMax video model override; H3 V2 currently requires MiniMax-H3."},
     {"key":"MINIMAX_VIDEO_TIMEOUT_SECONDS","category":"minimax_official","openclaw":true,"secret":false,"description":"Optional MiniMax video request and download timeout."},
+    {"key":"ELEVENLABS_API_KEY","category":"elevenlabs_official","openclaw":true,"secret":true,"description":"Official ElevenLabs API key for text to speech and voice cloning (cloning needs voice write access)."},
     {"key":"DOUBAO_TTS_API_KEY","category":"doubao_official","openclaw":true,"secret":true,"description":"Official Doubao Speech API key for TTS 2.0."},
     {"key":"DOUBAO_TTS_RESOURCE_ID","category":"doubao_official","openclaw":true,"secret":false,"description":"Doubao Speech resource ID; defaults to seed-tts-2.0."},
     {"key":"DOUBAO_TTS_MODEL","category":"doubao_official","openclaw":true,"secret":false,"description":"Doubao Speech model; defaults to seed-tts-2.0-standard."},

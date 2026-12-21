@@ -21,6 +21,7 @@ are not cloud channels and remain available.
 | Explicit high-resolution video | `MiniMaxH3VideoGeneratorTool` (MiniMax H3, 2K) | `MINIMAX_API_KEY` |
 | Bach video, including 480p previews | `Bach10VideoGeneratorTool` (Bach 1.0 Pro) | `BACH_API_KEY` |
 | MiniMax narration | `UniversalTTSTool` with `provider=minimax` | `MINIMAX_API_KEY` |
+| Languages MiniMax lacks (e.g. Uyghur), ElevenLabs cloned voices | `UniversalTTSTool` with `provider=elevenlabs` | `ELEVENLABS_API_KEY` |
 | Doubao narration | `DoubaoTTSTool` or `UniversalTTSTool` with `provider=doubao` | `DOUBAO_TTS_API_KEY` |
 | Action transfer | RunningHub example tools | `RUNNINGHUB_API_KEY` and workflow-specific values when required |
 | MiniMax H3 FL2VA first/last-frame video | `RunningHubMiniMaxH3VideoGeneratorTool` | `RUNNINGHUB_API_KEY` |

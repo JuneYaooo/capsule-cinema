@@ -13,6 +13,7 @@ from pydantic import BaseModel, Field
 from .base_tool_compat import BaseTool
 from src.logger import get_logger
 
+from .elevenlabs_tts_tool import synthesize_with_elevenlabs
 from .minimax_tts_tool import synthesize_with_minimax
 
 logger = get_logger("universal_tts_tool")
@@ -40,11 +41,12 @@ class UniversalTTSSchema(BaseModel):
     output_path: Optional[str] = Field(None, description="输出文件路径")
     provider: str = Field(
         default_factory=_default_provider,
-        description="TTS提供商：minimax、doubao 或 local_system；可通过 TTS_PROVIDER 环境变量覆盖",
+        description="TTS提供商：minimax、doubao、elevenlabs 或 local_system；可通过 TTS_PROVIDER 环境变量覆盖",
     )
     voice_type: str = Field("science_female", description="音色类型，参见豆包TTS预设")
     speed: float = Field(1.0, description="语速比例")
     encoding: str = Field("mp3", description="音频编码格式")
+    language: str = Field("", description="语言代码，如 ug；目前只有 elevenlabs 用")
     allow_provider_fallback: bool = Field(True, description="远程提供商失败后是否允许切换提供商")
     allow_local_fallback: bool = Field(True, description="远程提供商失败后是否允许本机语音兜底")
 
@@ -55,7 +57,7 @@ class UniversalTTSBatchSchema(BaseModel):
     filename_template: str = Field("audio_{:02d}.mp3", description="输出文件名模板")
     provider: str = Field(
         default_factory=_default_provider,
-        description="TTS提供商：minimax、doubao 或 local_system",
+        description="TTS提供商：minimax、doubao、elevenlabs 或 local_system",
     )
     voice_type: str = Field("science_female", description="音色类型")
     speed: float = Field(1.0, description="语速比例")
@@ -74,7 +76,7 @@ class UniversalTTSTool(BaseTool):
              provider: Optional[str] = None,
              voice_type: str = "science_female", speed: float = 1.0,
              encoding: str = "mp3", allow_provider_fallback: bool = True,
-             allow_local_fallback: bool = True) -> Any:
+             allow_local_fallback: bool = True, language: str = "") -> Any:
         """执行 TTS 合成；按 provider 选择主路径，失败时自动回退到另一方。"""
         provider = (provider or _default_provider()).lower()
         try:
@@ -95,12 +97,17 @@ class UniversalTTSTool(BaseTool):
                     allow_provider_fallback=allow_provider_fallback,
                     allow_local_fallback=allow_local_fallback,
                 )
+            if provider == "elevenlabs":
+                # Chosen for its languages and cloned voices: no other provider stands in.
+                if not output_path:
+                    return {"success": False, "provider": "elevenlabs", "error": "ElevenLabs 合成需要 output_path"}
+                return synthesize_with_elevenlabs(text, output_path, voice_type, language)
             if provider in {"local", "local_system", "system", "post_production"}:
                 return self._synthesize_with_local_system(
                     text, output_path, voice_type, speed, encoding,
                 )
 
-            error_msg = f"不支持的TTS提供商: {provider}（仅支持 minimax / doubao / local_system）"
+            error_msg = f"不支持的TTS提供商: {provider}（仅支持 minimax / doubao / elevenlabs / local_system）"
             logger.error(f"❌ {error_msg}")
             return {"success": False, "error": error_msg}
 
@@ -572,7 +579,7 @@ class UniversalTTSBatchTool(BaseTool):
                     "elapsed_seconds": time.time() - start_time,
                 }
 
-            error_msg = f"不支持的TTS提供商: {provider}（仅支持 minimax / doubao / local_system）"
+            error_msg = f"不支持的TTS提供商: {provider}（仅支持 minimax / doubao / elevenlabs / local_system）"
             logger.error(f"❌ {error_msg}")
             return {"success": False, "error": error_msg}
 
@@ -703,6 +710,12 @@ TTS_PROVIDERS = {
         "description": "字节跳动豆包TTS服务",
         "supported": True,
         "batch_supported": True
+    },
+    "elevenlabs": {
+        "name": "ElevenLabs v4",
+        "description": "ElevenLabs 官方服务，90 多种语言，支持克隆音色",
+        "supported": True,
+        "batch_supported": False
     },
     "local_system": {
         "name": "本机后期TTS",

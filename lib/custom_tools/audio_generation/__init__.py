@@ -12,12 +12,15 @@ from importlib import import_module
 
 _EXPORTS = {
     "DoubaoTTSTool": "custom_tools.audio_generation.doubao_tts_tool",
+    "ElevenLabsVoiceCloneTool": "custom_tools.audio_generation.elevenlabs_tts_tool",
     "UniversalTTSBatchTool": "custom_tools.audio_generation.tts_tool",
     "UniversalTTSTool": "custom_tools.audio_generation.tts_tool",
     "WhisperLyricsExtractorTool": "custom_tools.audio_generation.whisper_lyrics_extractor",
     "extract_lyrics_from_audio": "custom_tools.audio_generation.whisper_lyrics_extractor",
     "get_supported_providers": "custom_tools.audio_generation.tts_tool",
     "is_provider_supported": "custom_tools.audio_generation.tts_tool",
+    "clone_voice": "custom_tools.audio_generation.elevenlabs_tts_tool",
+    "synthesize_with_elevenlabs": "custom_tools.audio_generation.elevenlabs_tts_tool",
     "synthesize_with_minimax": "custom_tools.audio_generation.minimax_tts_tool",
 }
 

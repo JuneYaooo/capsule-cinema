@@ -41,6 +41,10 @@ off unless `generate_audio=true`.
 
 ## TTS
 
+For languages MiniMax does not read (Uyghur, for example) and for ElevenLabs
+cloned voices, `UniversalTTSTool` accepts `provider=elevenlabs` with a
+`language` code; clone a speaker with `ElevenLabsVoiceCloneTool`.
+
 `UniversalTTSTool` and `UniversalTTSBatchTool` accept `provider=minimax` or
 `provider=doubao`. `DoubaoTTSTool` exposes the official API-Key-authenticated
 bidirectional WebSocket route directly. Voices are selected from

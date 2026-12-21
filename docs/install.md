@@ -71,6 +71,7 @@ bash install_as_skill.sh --target openclaw --yes
 | Bach 官方视频 | `BACH_API_KEY`；可选 `BACH_BASE_URL`、`BACH_VIDEO_MODEL`、`BACH_TIMEOUT_SECONDS` |
 | MiniMax H3 2K 视频 | `MINIMAX_API_KEY`；可选 `MINIMAX_VIDEO_BASE_URL`、`MINIMAX_VIDEO_MODEL`、`MINIMAX_VIDEO_TIMEOUT_SECONDS` |
 | MiniMax 配音 | `MINIMAX_API_KEY`；部分账号需要 `MINIMAX_GROUP_ID` |
+| ElevenLabs 配音和音色克隆（90 多种语言，含维吾尔语） | `ELEVENLABS_API_KEY`；克隆需要 key 有声音写入权限 |
 | 豆包配音 | `DOUBAO_TTS_API_KEY`；模型、资源与音色变量为可选项 |
 | 不配置配音渠道 | 无需变量；运行时改用本机语音兜底（macOS `say` 或 edge-tts），音质一般 |
 | RunningHub 动作迁移或对口型示例 | `RUNNINGHUB_API_KEY` 与具体工作流声明的变量 |

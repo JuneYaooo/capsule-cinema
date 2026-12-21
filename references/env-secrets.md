@@ -19,6 +19,7 @@ Official TTS:
 
 - `MINIMAX_API_KEY`
 - `MINIMAX_GROUP_ID` (optional when derivable)
+- `ELEVENLABS_API_KEY` (text to speech and voice cloning; needs voice write access to clone)
 - `DOUBAO_TTS_API_KEY` (Doubao Speech API Key)
 - `DOUBAO_TTS_RESOURCE_ID` (optional; defaults to `seed-tts-2.0`)
 - `DOUBAO_TTS_MODEL` (optional; defaults to `seed-tts-2.0-standard`)

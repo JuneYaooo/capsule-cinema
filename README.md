@@ -540,7 +540,7 @@ Capsule Cinema 把「能播放」和「能交付」分开处理。完成媒体�
 | 图片生成 | 火山方舟 Seedream |
 | 视频生成 | 默认火山方舟 Seedance 720p、显式高分辨率 MiniMax H3 2K、Bach 1.0 Pro（480p / 1080p / 4K） |
 | RunningHub H3 视频 | 首尾帧 `2084086089706459137`、多图参考 `2084192196529582081`、文生视频 `2084109189609246721` |
-| 语音合成 | 豆包语音、MiniMax |
+| 语音合成 | 豆包语音、MiniMax、ElevenLabs |
 | 动作迁移和口型 | RunningHub |
 | 剪辑、字幕和 QA | 本地 FFmpeg 和质量检查工具 |
 

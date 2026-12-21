@@ -83,6 +83,27 @@ python "$VIDEO_WRAPPER_ROOT/run_tool.py" \
   --params '{"text":"旁白文本","provider":"minimax","voice_type":"male_narrator","output_path":"output/manual/work/audios/narration.mp3","speed":1.1}'
 ```
 
+## Official ElevenLabs TTS and voice cloning
+
+For languages MiniMax does not read (Uyghur, for example) or a cloned voice.
+Write the text in the language's own script; `voice_type` is an ElevenLabs
+voice ID.
+
+```bash
+python "$VIDEO_WRAPPER_ROOT/run_tool.py" \
+  --tool UniversalTTSTool \
+  --params '{"text":"ياخشىمۇسىز","provider":"elevenlabs","voice_type":"EXAVITQu4vr4xnSDxMaL","language":"ug","output_path":"output/manual/work/audios/narration.mp3"}'
+```
+
+Clone a speaker from a voice-only recording (only with the speaker's
+permission), then pass the returned `voice_id` as `voice_type` above:
+
+```bash
+python "$VIDEO_WRAPPER_ROOT/run_tool.py" \
+  --tool ElevenLabsVoiceCloneTool \
+  --params '{"audio_path":"vocals.wav","name":"my-speaker"}'
+```
+
 ## Official Doubao Speech
 
 ```bash

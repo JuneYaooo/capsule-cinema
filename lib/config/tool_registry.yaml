@@ -67,6 +67,11 @@ tools:
     category: audio_generation
     provider: official_tts
     status: approved
+  ElevenLabsVoiceCloneTool:
+    module: custom_tools.audio_generation.elevenlabs_tts_tool
+    category: audio_generation
+    provider: elevenlabs_official
+    status: approved
   DoubaoTTSTool:
     module: custom_tools.audio_generation.doubao_tts_tool
     category: audio_generation
